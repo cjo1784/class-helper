@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리 반 수업 도우미</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>우리 반 수업 도우미</h1>
+    <div class="tabs" role="tablist" aria-label="기능 선택">
+      <button type="button" role="tab" id="tab-picker" aria-controls="panel-picker" aria-selected="true">발표자 뽑기</button>
+      <button type="button" role="tab" id="tab-timer" aria-controls="panel-timer" aria-selected="false" tabindex="-1">타이머<span id="tab-time"></span></button>
+      <button type="button" role="tab" id="tab-groups" aria-controls="panel-groups" aria-selected="false" tabindex="-1">모둠 편성</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel-picker" role="tabpanel" aria-labelledby="tab-picker">
+      <div class="stage">
+        <p id="picker-result" class="big" aria-live="polite">?</p>
+      </div>
+      <form id="picker-form" class="controls" novalidate>
+        <div class="fields">
+          <label><input id="picker-from" type="number" inputmode="numeric" min="1" max="999" value="1" aria-label="시작 번호">번부터</label>
+          <label><input id="picker-to" type="number" inputmode="numeric" min="1" max="999" value="25" aria-label="끝 번호">번까지</label>
+        </div>
+        <div class="buttons">
+          <button type="submit" class="primary">뽑기</button>
+          <button type="button" id="picker-reset">초기화</button>
+        </div>
+      </form>
+      <p id="picker-message" class="message" role="alert"></p>
+      <div class="history">
+        <p>뽑힌 번호 <span id="picker-left"></span></p>
+        <ol id="picker-list"></ol>
+      </div>
+    </section>
+
+    <section id="panel-timer" role="tabpanel" aria-labelledby="tab-timer" hidden>
+      <div class="stage">
+        <p id="timer-done" class="done" role="alert"></p>
+        <p id="timer-display" class="big" role="timer">05:00</p>
+      </div>
+      <form id="timer-form" class="controls" novalidate>
+        <fieldset id="timer-settings" class="fields">
+          <legend class="sr-only">시간 정하기</legend>
+          <span class="presets">
+            <button type="button" data-minutes="1">1분</button>
+            <button type="button" data-minutes="3">3분</button>
+            <button type="button" data-minutes="5">5분</button>
+          </span>
+          <span class="custom">
+            <label><input id="timer-min" type="number" inputmode="numeric" min="0" max="99" value="5" aria-label="분 직접 입력">분</label>
+            <label><input id="timer-sec" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="초 직접 입력">초</label>
+          </span>
+        </fieldset>
+        <div class="buttons">
+          <button type="submit" id="timer-toggle" class="primary">시작</button>
+          <button type="button" id="timer-reset">초기화</button>
+        </div>
+      </form>
+      <p id="timer-message" class="message" role="alert"></p>
+    </section>
+
+    <section id="panel-groups" role="tabpanel" aria-labelledby="tab-groups" hidden>
+      <form id="groups-form" class="controls" novalidate>
+        <div class="fields">
+          <label>인원 <input id="groups-people" type="number" inputmode="numeric" min="1" max="200" value="25">명</label>
+          <label>모둠 <input id="groups-count" type="number" inputmode="numeric" min="1" max="200" value="6">개</label>
+        </div>
+        <div class="buttons">
+          <button type="submit" class="primary">모둠 나누기</button>
+        </div>
+      </form>
+      <p id="groups-message" class="message" role="alert"></p>
+      <div id="groups-result" class="groups" aria-live="polite">
+        <p class="empty">인원과 모둠 수를 확인하고 ‘모둠 나누기’를 누르세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/tabs.js"></script>
+  <script src="js/picker.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/groups.js"></script>
+</body>
+</html>
