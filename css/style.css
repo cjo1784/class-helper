@@ -45,11 +45,10 @@ header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.5em 1em;
   padding: 0.6em clamp(1rem, 3vw, 4rem);
 }
-h1 { font-size: 1.15em; font-weight: 800; }
+h1 { margin-right: auto; font-size: 1.15em; font-weight: 800; }
 
 button, input { font: inherit; color: var(--ink); }
 
@@ -65,7 +64,7 @@ button {
   touch-action: manipulation;
 }
 button:hover { border-color: var(--ink); }
-button:disabled { opacity: 0.5; cursor: default; }
+button:disabled, button[aria-disabled="true"] { opacity: 0.5; cursor: default; }
 button.primary, [role="tab"][aria-selected="true"] {
   background: var(--primary);
   border-color: var(--primary);
@@ -96,6 +95,7 @@ section { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.7
 }
 #picker-result { font-size: min(27vw, 36vh); }
 #picker-result.notice { font-size: min(11vw, 20vh); }
+.big.rolling { color: var(--page-ink, var(--muted)); }
 .big.pop { animation: pop 0.25s ease-out; }
 @keyframes pop { from { transform: scale(0.8); } }
 @media (prefers-reduced-motion: reduce) { .big.pop { animation: none; } }
@@ -182,9 +182,14 @@ input {
   .group ul { font-size: 2.3em; }
 }
 
+/* 한 줄에 다 들어가지 않는 폭: 첫 줄은 제목과 전체 화면 버튼, 둘째 줄은 탭 */
+@media (max-width: 79rem) {
+  h1 { flex: 1 1 0; }
+  .tabs { order: 1; width: 100%; }
+}
+
 @media (max-width: 40rem) {
-  h1 { width: 100%; text-align: center; }
-  .tabs { width: 100%; }
+  #fullscreen { padding: 0.35em 0.6em; font-size: 1rem; }
   .tabs button { flex: 1; padding: 0.35em 0.2em; font-size: 1rem; white-space: normal; line-height: 1.2; }
   #tab-time:not(:empty) { display: block; margin: 0; }
   .controls, .buttons { width: 100%; }

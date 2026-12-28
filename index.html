@@ -15,6 +15,7 @@
       <button type="button" role="tab" id="tab-timer" aria-controls="panel-timer" aria-selected="false" tabindex="-1">타이머<span id="tab-time"></span></button>
       <button type="button" role="tab" id="tab-groups" aria-controls="panel-groups" aria-selected="false" tabindex="-1">모둠 편성</button>
     </div>
+    <button type="button" id="fullscreen" hidden>전체 화면</button>
   </header>
 
   <main>
@@ -28,7 +29,7 @@
           <label><input id="picker-to" type="number" inputmode="numeric" min="1" max="999" value="25" aria-label="끝 번호">번까지</label>
         </div>
         <div class="buttons">
-          <button type="submit" class="primary">뽑기</button>
+          <button type="submit" id="picker-draw" class="primary">뽑기</button>
           <button type="button" id="picker-reset">초기화</button>
         </div>
       </form>
@@ -83,6 +84,7 @@
   </main>
 
   <script src="js/tabs.js"></script>
+  <script src="js/fullscreen.js"></script>
   <script src="js/picker.js"></script>
   <script src="js/timer.js"></script>
   <script src="js/groups.js"></script>
